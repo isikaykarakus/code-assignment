@@ -1,0 +1,23 @@
+frank_wolfe:
+  algorithm:
+      initial_point: [ 0.1, 0.1, 0.7 ]  # 3D starting point
+      max_iterations: 100
+      tolerance: 1e-6
+      algorithm_type: "frank_wolfe"
+
+  step_size:
+    strategy: golden_search  # Options: fixed, line_search, armijo_search, golden_search
+
+  domain:
+    type: l1_ball
+    constraints:
+    radius: 1  # Define radius for the l1_ball
+
+  objective_function:
+    type: quadratic #quadratic, cubic
+    coefficients: [ 1, -3, 2 ]  # Adjust these to create a more complex function
+    constant: 4
+
+  output:
+    log_results: true
+    save_path: "/results"

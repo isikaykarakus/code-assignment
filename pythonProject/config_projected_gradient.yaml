@@ -1,0 +1,23 @@
+projected_gradient_descent:
+  algorithm:
+    initial_point: [0.1, 0.1, 0.7]  # 3D starting point
+    max_iterations: 100
+    tolerance: 1e-6
+    algorithm_type: "projected_gradient_descent"  # Specify the algorithm type
+
+  step_size:
+    strategy: armijo_search  # Options: fixed, armijo_search, golden_search
+
+  domain:
+    type: simplex  # Specify the domain type, e.g., simplex, l1_ball, etc.
+    constraints:
+      dimension: 3  # The dimensionality of the problem space (3D in this case)
+
+  objective_function:
+    type: quadratic  # Specify the type of objective function (e.g., cubic, quadratic, etc.)
+    coefficients: [1, -2, 3]  # Coefficients for the quadratic terms
+    constant: 5  # Constant term in the objective function
+
+  output:
+    log_results: true  # Log the results of the optimization
+    save_path: "/results"  # Path to save the results
