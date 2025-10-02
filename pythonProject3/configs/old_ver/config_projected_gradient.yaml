@@ -1,0 +1,26 @@
+projected_gradient_descent:
+  algorithm:
+    initial_point: [0.333, 0.333, 0.334]  # Equal initialization on the simplex
+    max_iterations: 500  # Increased iterations for debugging
+    tolerance: 1e-6  # Looser tolerance for initial convergence
+    algorithm_type: "projected_gradient_descent"
+
+  step_size:
+    strategy: armijo_search  # Options: fixed, armijo_search, golden_search
+    initial_step_size: 0.1  # Starting point for line search
+
+  domain:
+    type: simplex  # Specify the domain type
+    constraints:
+      dimension: 3  # The dimensionality of the problem space
+
+  objective_function:
+    type: quadratic  # Specify the type of objective function
+    coefficients: [1, -2, 3]  # Coefficients for the quadratic terms
+    constant: 5  # Constant term in the objective function
+
+  output:
+    log_results: true
+    verbose: true  # Enable detailed iteration logging
+    save_path: "/results"
+

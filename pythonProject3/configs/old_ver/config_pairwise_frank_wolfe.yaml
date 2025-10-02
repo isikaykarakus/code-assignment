@@ -1,0 +1,23 @@
+pairwise_frank_wolfe:
+  algorithm:
+    initial_point: [0.1, 0.1, 0.7]  # 3D starting point
+    max_iterations: 100
+    tolerance: 1e-4
+    algorithm_type: "pairwise_frank_wolfe"  # Specify the algorithm type
+
+  step_size:
+    strategy: armijo_search  # Options: fixed, armijo_search, golden_search
+
+  domain:
+    type: l1_ball  # Domain type, options could include 'l1_ball', 'simplex', etc.
+    constraints:
+      radius: 1  # Radius for the l1_ball
+
+  objective_function:
+    type: quadratic  # Specify the type of objective function (e.g., cubic, quadratic, etc.)
+    coefficients: [1, -2, 3]  # Coefficients for the objective function
+    constant: 5  # Constant term in the objective function
+
+  output:
+    log_results: true  # Log the results of the optimization
+    save_path: "/results"  # Path to save the results

@@ -1,0 +1,18 @@
+frank_wolfe:
+  algorithm:
+      initial_point: [ 0.1, 0.1, 0.7 ]  # 3D starting point (or adapt as needed)
+      max_iterations: 100
+      tolerance: 1e-6
+      algorithm_type: "frank_wolfe_meb"
+
+  step_size:
+    strategy: golden_search  # Options: fixed, line_search, armijo_search, golden_search
+
+  domain:
+    type: l2_ball  # For MEB, we are dealing with L2 (Euclidean) norms
+    constraints:
+      radius: 1  # Define radius for the ball, or omit if not relevant
+
+  output:
+    log_results: true
+    save_path: "/results"

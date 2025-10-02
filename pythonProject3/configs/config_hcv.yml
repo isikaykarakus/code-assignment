@@ -1,0 +1,22 @@
+# Data generation settings
+data:
+  method: "real"        # '2d', '3d', 'high_dim', or 'real' (default: '2d')
+  test: true         # Whether to split the data into train-test sets (default: False)
+  test_split: 0.8      # Proportion of data to allocate to the test set (default: 0.2)
+  seed: 123            # Random seed for reproducibility
+  real_dataset_name: "hcv" # Name of the real dataset to load (default: None, for real datasets)
+  num_points: "0"
+  dimensions: "0"
+  
+
+# Algorithm settings
+algorithm:
+  name: ["frank_wolfe", "pairwise_frank_wolfe"]                 # Options: "frank_wolfe", "pairwise_frank_wolfe", "projected_gradient_descent"
+  max_iterations: 1000                                         # Maximum number of iterations
+  tolerance: 1e-2                                             # Convergence tolerance
+  line_search_strategy: ["armijo", "armijo"]                   # Options: "armijo", "golden", "diminishing"
+  alpha_max: 0.5                                              # Initial step size for armijo. Max allowed: 1
+
+# Output settings
+output:
+  show_graphs: false

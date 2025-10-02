@@ -1,0 +1,25 @@
+# Data generation settings
+data:
+  method: "2d"        # '2d', '3d', 'high_dim', or 'real' (default: '2d')
+  num_points: "5000"     # Number of data points to generate (default: 100, for synthetic data)
+  radius: 2.0         # Radius of the dataset distribution (default: 1.0, for synthetic data)
+  noise: 0.7          # Noise level for random data generation
+  dimensions: "2"      # For 'high_dim', the number of dimensions (default: 10)
+  test: False         # Whether to split the data into train-test sets (default: False)
+  test_split: 0.2     # Proportion of data to allocate to the test set (default: 0.2)
+  anomaly_ratio: 0.1  # Ratio of anomalous data to nominal data (default: 0.1, for synthetic data)
+  seed: 42            # Random seed for reproducibility
+  real_dataset_name:  # Name of the real dataset to load (default: None, for real datasets)
+  
+
+# Algorithm settings
+algorithm:
+  name: ["frank_wolfe", "pairwise_frank_wolfe"]               # Options: "frank_wolfe", "pairwise_frank_wolfe", "projected_gradient_descent"
+  max_iterations: 1000                                         # Maximum number of iterations
+  tolerance: 1e-2                                             # Convergence tolerance
+  line_search_strategy: ["golden", "golden"]                  # Options: "armijo", "golden", "fixed"
+  alpha_max: 0.75 
+
+# Output settings
+output:
+  show_graphs: true
